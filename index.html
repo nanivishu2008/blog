@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE INSIGHT | Modern Editorial Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:italic,wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #6366f1;
+            --text-main: #2d3436;
+            --text-light: #636e72;
+            --bg: #ffffff;
+            --border: #ececec;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.8;
+            background: var(--bg);
+        }
+
+        /* Reading Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 2000;
+        }
+        #progress-bar { height: 100%; background: var(--accent); width: 0%; }
+
+        /* Navigation */
+        nav {
+            padding: 2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { 
+            font-family: 'Libre Baskerville', serif; 
+            font-weight: 700; 
+            font-size: 1.5rem; 
+            letter-spacing: -1px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Hero / Featured Post */
+        .featured-article {
+            padding: 4rem 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: #fdfdfd;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 400px;
+            background: #eee;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .category {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .featured-article h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            margin: 1rem 0;
+            line-height: 1.2;
+        }
+
+        /* Blog Feed */
+        .main-content {
+            padding: 4rem 10%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .post-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .post-card {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 1.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .post-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .post-card h2 { font-family: 'Libre Baskerville', serif; margin-bottom: 1rem; }
+
+        /* Sidebar */
+        .sidebar { position: sticky; top: 100px; height: fit-content; }
+        .sidebar-box {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .sidebar-box h3 { margin-bottom: 1rem; font-size: 1rem; border-left: 3px solid var(--accent); padding-left: 10px; }
+
+        @media (max-width: 900px) {
+            .featured-article, .main-content, .post-card { grid-template-columns: 1fr; }
+            .featured-article { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <nav>
+        <div class="logo">THE INSIGHT.</div>
+        <div class="nav-links">
+            <a href="#">Tech</a>
+            <a href="#">Culture</a>
+            <a href="#">Design</a>
+        </div>
+    </nav>
+
+    <header class="featured-article">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800" alt="Featured" class="featured-img">
+        <div>
+            <span class="category">Featured Story</span>
+            <h1>The Art of Mindful Programming in 2026.</h1>
+            <p>Exploring how slow-coding movements are changing the way high-performance teams build software for the future.</p>
+            <br>
+            <a href="#" style="color: var(--primary); font-weight: 700;">Read More —</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <section class="post-grid" id="blog-posts">
+            </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-box">
+                <h3>About the Blog</h3>
+                <p style="font-size: 0.9rem; color: var(--text-light);">We curate the best thoughts on technology, design, and human psychology for modern professionals.</p>
+            </div>
+            <div class="sidebar-box">
+                <h3>Newsletter</h3>
+                <input type="email" placeholder="Email Address" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd;">
+                <button style="width: 100%; padding: 0.8rem; background: var(--primary); color: white; border: none; cursor: pointer;">Subscribe</button>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // 1. Post Data
+        const posts = [
+            { title: "Why TypeScript is Winning", date: "Oct 10, 2025", category: "Tech", img: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=400" },
+            { title: "Remote Work: The Second Wave", date: "Oct 05, 2025", category: "Culture", img: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=400" }
+        ];
+
+        // 2. Render Posts
+        const container = document.getElementById('blog-posts');
+        posts.forEach(post => {
+            container.innerHTML += `
+                <article class="post-card">
+                    <img src="${post.img}" alt="Article">
+                    <div>
+                        <span class="category" style="font-size: 0.7rem;">${post.category}</span>
+                        <h2 style="font-size: 1.5rem; margin-top: 0.5rem;">${post.title}</h2>
+                        <p style="color: var(--text-light); font-size: 0.9rem;">Posted on ${post.date} • 5 min read</p>
+                    </div>
+                </article>
+            `;
+        });
+
+        // 3. Scroll Progress Indicator
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
